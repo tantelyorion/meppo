@@ -1,0 +1,12 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+build/
+packages/*/*
+!packages/*/.gitkeep
+runtime/
+frameworks/
+services/
+packages/_downloads/
+resources/hex-cache/

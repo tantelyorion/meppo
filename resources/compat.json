@@ -1,0 +1,12 @@
+{
+  "_note": "Matrice indicative. À valider contre la documentation officielle Elixir avant chaque release.",
+  "elixir": {
+    "1.17": { "otp": [25, 26, 27] },
+    "1.18": { "otp": [25, 26, 27, 28] },
+    "1.19": { "otp": [26, 27, 28] }
+  },
+  "phoenix": {
+    "1.7": { "elixir_min": "1.14" },
+    "1.8": { "elixir_min": "1.15" }
+  }
+}

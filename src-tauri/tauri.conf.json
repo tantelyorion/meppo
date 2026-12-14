@@ -1,0 +1,62 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "MEPPO",
+  "version": "1.0.0",
+  "identifier": "dev.meppo.app",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "MEPPO Control Center",
+        "width": 1240,
+        "height": 780,
+        "minWidth": 980,
+        "minHeight": 620
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "../runtime/": "runtime/",
+      "../frameworks/": "frameworks/",
+      "../services/": "services/",
+      "../resources/templates/": "resources/templates/",
+      "../resources/compat.json": "resources/compat.json",
+      "../resources/hex-cache/": "resources/hex-cache/",
+      "../scripts/postinstall.ps1": "resources/postinstall.ps1"
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "perMachine",
+        "installerIcon": "icons/icon.ico",
+        "sidebarImage": "../resources/icons/installer-sidebar.bmp",
+        "headerImage": "../resources/icons/installer-header.bmp",
+        "languages": [
+          "French",
+          "English"
+        ],
+        "displayLanguageSelector": true,
+        "installerHooks": "../scripts/installer-hooks.nsh"
+      }
+    }
+  }
+}
